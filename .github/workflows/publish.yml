@@ -18,11 +18,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # 24: @n8n/node-cli 1.x pulls in isolated-vm (>= 24) and @ai-sdk/provider (>= 22)
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           cache: 'npm'
 
-      # npm 11: Trusted Publishing needs >= 11.5.1, and npm 12 (today's latest) refuses Node 20
+      # npm 11: Trusted Publishing needs >= 11.5.1; pinned to the major that published 1.1.1
+      # (npm 12 refused the former Node 20 runner and has not been tried on 24)
       - name: Update npm (Trusted Publishing requires >= 11.5.1)
         run: npm install -g npm@11
 
