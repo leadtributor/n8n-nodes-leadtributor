@@ -10,7 +10,7 @@ export class LeadtributorApi implements ICredentialType {
 	name = 'leadtributorApi';
 	displayName = 'Leadtributor API';
 	documentationUrl = 'https://developer.leadtributor.cloud';
-	icon: Icon = 'file:icon.svg';
+	icon: Icon = { light: 'file:icon.svg', dark: 'file:icon.svg' };
 
 	properties: INodeProperties[] = [
 		{

@@ -29,7 +29,7 @@ export class Leadtributor implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'leadtributor.cloud',
 		name: 'leadtributor',
-		icon: 'file:leadtributor.svg',
+		icon: { light: 'file:leadtributor.svg', dark: 'file:leadtributor.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -99,7 +99,10 @@ export class Leadtributor implements INodeType {
 					});
 					continue;
 				}
-				if (error instanceof NodeOperationError) throw error;
+				// The constructor hands back an existing NodeOperationError unchanged
+				if (error instanceof NodeOperationError) {
+					throw new NodeOperationError(this.getNode(), error, { itemIndex: i });
+				}
 				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
 		}
